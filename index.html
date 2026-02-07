@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Message</title>
+
+<meta property="og:title" content="💌 A message for you">
+<meta property="og:description" content="Tap to open 💞">
+<meta property="og:image" content="https://via.placeholder.com/1200x630/ff9a9e/FFFFFF?text=❤">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#0f2027;
+  --bg2:#203a43;
+  --card:rgba(0,0,0,.75);
+  --text:#f5d0e6;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  font-family:'Amiri',serif;
+  color:var(--text);
+  direction:ltr;
+  overflow:hidden;
+}
+
+/* ========== VALENTINE PAGE ========== */
+.valentine{
+  position:fixed;
+  inset:0;
+  background:#ff9a9e;
+  color:white;
+  z-index:1000;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  transition:.8s;
+  cursor:pointer;
+}
+
+.valentine h1{
+  font-family:'Great Vibes',cursive;
+  font-size:3.6em;
+  margin-bottom:25px;
+}
+
+.valentine button{
+  border:none;
+  padding:12px 26px;
+  margin:10px;
+  font-size:1.1em;
+  border-radius:25px;
+  cursor:pointer;
+}
+
+.yes{background:#e63946;color:white;}
+.no{background:white;color:#e63946;}
+
+/* Funny error */
+.error{
+  display:none;
+  margin-top:20px;
+  font-size:1.4em;
+  animation:errorPop .8s ease;
+}
+
+@keyframes errorPop{
+  0%{transform:scale(.5) rotate(-10deg);opacity:0}
+  50%{transform:scale(1.2) rotate(10deg)}
+  70%{transform:scale(.95) rotate(-5deg)}
+  100%{transform:scale(1);opacity:1}
+}
+
+/* ========== BIG RANIM ========== */
+.big-ranim{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Great Vibes',cursive;
+  font-size:6.5em;
+  color:#ffb3c6;
+  z-index:900;
+  animation:ranimSmooth 4s ease forwards;
+  text-shadow:0 0 20px rgba(255,179,198,.6);
+}
+
+@keyframes ranimSmooth{
+  0%{opacity:0;transform:scale(.6) translateY(30px)}
+  25%{opacity:1;transform:scale(1)}
+  75%{opacity:1;transform:scale(1.05)}
+  100%{opacity:0;transform:scale(1.2) translateY(-30px)}
+}
+
+/* ========== POEM PAGE ========== */
+.container{
+  position:fixed;
+  inset:0;
+  overflow-y:auto;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:40px 15px;
+}
+
+.card{
+  background:var(--card);
+  padding:45px 35px;
+  border-radius:30px;
+  max-width:520px;
+  width:100%;
+  text-align:center;
+  animation:cardIn 1.4s ease;
+  margin-bottom:40px;
+}
+
+@keyframes cardIn{
+  from{opacity:0;transform:scale(.9)}
+  to{opacity:1;transform:scale(1)}
+}
+
+.poem{
+  font-size:1.3em;
+  line-height:2.1;
+  margin:25px 0;
+  font-style:italic;
+}
+
+.heart-main{
+  font-size:3em;
+  animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+  50%{transform:scale(1.25)}
+}
+
+/* Floating hearts & names */
+.falling-heart,.side-name{
+  position:fixed;
+  pointer-events:none;
+}
+
+.falling-heart{
+  top:-10px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+.side-name{
+  font-family:'Great Vibes',cursive;
+  font-size:28px;
+  color:#ffb3c6;
+  animation:sideFloat 4s ease-out forwards;
+}
+
+@keyframes sideFloat{
+  0%{opacity:0;transform:scale(.6)}
+  30%{opacity:1}
+  100%{opacity:0;transform:translateY(-120px) scale(1.2)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- YouTube Music Embed (hidden) -->
+<div style="display:none;" id="yt-music">
+  <iframe 
+    width="0" 
+    height="0" 
+    src="https://www.youtube.com/embed/Nm_wq3w9EyE?autoplay=1&loop=1&playlist=Nm_wq3w9EyE" 
+    frameborder="0" 
+    allow="autoplay; encrypted-media" 
+    allowfullscreen>
+  </iframe>
+</div>
+
+<div class="valentine" id="valentine">
+  <h1>Will you be my Valentine?</h1>
+  <div>
+    <button class="yes" onclick="yesVal(event)">Yes 💖</button>
+    <button class="no" onclick="noVal(event)">No 💔</button>
+  </div>
+  <div class="error" id="error">❌ Error 💔 Try again 😂</div>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h2>To Ranim 🤍</h2>
+    <div class="poem">
+I love you with a love that if a word were spoken,<br>
+The word itself would tremble from the depth of its meaning.<br><br>
+
+I love you until I start seeing you<br>
+In the smallest details of my day,<br>
+In my coffee, in my silence,<br>
+In the prayers that escape my heart without me realizing.<br><br>
+
+I love you because you are not just a woman in my life,<br>
+You are life itself, condensed into a single heart.<br><br>
+
+If you drift away for a moment,<br>
+I feel as if distances are conspiring,<br>
+And time stretches, as if testing my patience for you.<br><br>
+
+I love you with a love that knows no retreat,<br>
+That fears not the future,<br>
+And never tires of waiting.<br><br>
+
+I love you because you are you,<br>
+And because when my heart chose you,<br>
+It left me no other choice.<br><br>
+
+So if they asked me: What do you want?<br>
+I would say without hesitation:<br>
+I want her…<br>
+Then I want her…<br>
+And after that, I want nothing else 🤍
+    </div>
+    <div class="heart-main">🤍</div>
+    <div>— Yassin</div>
+  </div>
+</div>
+
+<script>
+function noVal(e){
+  e.stopPropagation();
+  const err=document.getElementById("error");
+  err.style.display="block";
+  err.innerText=["❌ Error 😂","💔 Not allowed 😌","🚫 Try again 😜"][Math.floor(Math.random()*3)];
+}
+
+function yesVal(e){
+  e.stopPropagation();
+  // Show YouTube music embed
+  document.getElementById("yt-music").style.display = "block";
+  
+  const v=document.getElementById("valentine");
+  v.innerHTML='<h1>I love you Ranim 💐<br><small>(tap anywhere)</small></h1>';
+  v.onclick=showBigRanim;
+}
+
+function showBigRanim(){
+  const o=document.createElement("div");
+  o.className="big-ranim";
+  o.innerText="Ranim";
+  document.body.appendChild(o);
+  setTimeout(()=>document.getElementById("valentine").style.display="none",200);
+  setTimeout(()=>o.remove(),4000);
+}
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="falling-heart";
+  h.innerText=["🤍","💞","💗"][Math.floor(Math.random()*3)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=15+Math.random()*20+"px";
+  h.style.animationDuration=4+Math.random()*4+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},350);
+
+setInterval(()=>{
+  const n=document.createElement("div");
+  n.className="side-name";
+  n.innerText="ranumti";
+  n.style.top=20+Math.random()*60+"vh";
+  Math.random()>.5?n.style.left="20px":n.style.right="20px";
+  document.body.appendChild(n);
+  setTimeout(()=>n.remove(),4000);
+},900);
+</script>
+
+</body>
+</html>
